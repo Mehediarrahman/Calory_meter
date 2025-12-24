@@ -1,0 +1,119 @@
+{% extends 'base/base.html' %}
+
+{% block body %}
+
+
+    <title>Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #eeeeee;
+        }
+
+        .dashboard-container {
+            padding: 40px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .dashboard-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            margin: 0 0 15px;
+            font-size: 16px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .card .value {
+            font-size: 32px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .card .unit {
+            font-size: 14px;
+            color: #777;
+            margin-left: 4px;
+        }
+
+        /* Optional visual difference using grayscale shades */
+        .bmr {
+            border-left: 6px solid #444;
+        }
+
+        .consumed {
+            border-left: 6px solid #777;
+        }
+
+        .needed {
+            border-left: 6px solid #999;
+        }
+
+        .note {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+
+
+    <div class="dashboard-container">
+        <div class="dashboard-title">Dashboard</div>
+
+        <div class="card-grid">
+            <div class="card bmr">
+                <h3>BMR (Basal Metabolic Rate)</h3>
+                <div class="value">{{user_Bmr}}<span class="unit">kcal</span></div>
+            </div>
+
+            <div class="card consumed">
+                <h3>Consumed Calories Today</h3>
+                <div class="value">{{total_consumed}}<span class="unit">kcal</span></div>
+            </div>
+
+            <div class="card needed">
+                <h3>Remaining / Needed Calories</h3>
+                <div class="value">{{need_today}}<span class="unit">kcal</span></div>
+            </div>
+        </div>
+
+        <div class="note">
+            Values shown are for demonstration purposes. Connect with backend logic to update dynamically.
+        </div>
+    </div>
+
+
+
+
+    
+{% endblock body %}
+
+
+
+
+    

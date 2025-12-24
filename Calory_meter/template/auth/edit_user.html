@@ -1,0 +1,156 @@
+{% extends 'base/base.html' %}
+
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <style>
+        main {
+            margin: 0;
+            min-height: 100vh;
+            background: #e6e6e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+       
+        .form-container {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            padding: 35px 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #f9f9f9;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #888;
+            background: #ffffff;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            background: #444;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #222;
+        }
+
+        .hint-text {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+<main>
+
+
+
+    <div class="form-container">
+        <div class="form-title">Edit Profile</div>
+
+        <form action=" " method="post">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Name</label>
+                    {{form_data.name}}
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    {{form_data.age}}
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                     {{form_data.gender}}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Height (cm)</label>
+                    {{form_data.hieght}}
+                </div>
+
+                <div class="form-group">
+                    <label>Weight (kg)</label>
+                    {{form_data.weight}}
+                </div>
+            </div>
+
+            
+
+            <input type="submit" class="submit-btn" value="Save Data">
+        </form>
+
+        <div class="hint-text">
+            All values are stored securely and used for calorie calculations.
+        </div>
+    </div>
+
+</main>
+
+
+    
+{% endblock body %}
+
+
+
+    

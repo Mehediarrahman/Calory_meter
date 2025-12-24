@@ -1,0 +1,1 @@
+Dynamic alert using toast, sweet alert
