@@ -1,6 +1,7 @@
 from django.shortcuts import render,redirect
 from django.contrib import messages
 from django.contrib.auth import login,logout,authenticate
+from django.contrib.auth.decorators import login_required
 from .models import *
 from .forms import *
 from django.db.models import Sum
@@ -54,6 +55,7 @@ def logoutPage(request):
     logout(request)
     return redirect('login')
 
+@login_required
 def dashboardPage(request):
     from datetime import date
     today = date.today()
@@ -73,7 +75,7 @@ def dashboardPage(request):
     return render(request,'dashboard/dashboard.html',fontext)
 
 
-
+@login_required
 def profilePage(request):
     get_user = UserInfoModel.objects.get(user=request.user)
     if request.method == 'POST':
@@ -99,7 +101,7 @@ def profilePage(request):
             
     return render(request,'auth/edit_user.html',fontext)
 
-
+@login_required
 def consumedPage(request):
     if request.method == 'POST':
         form_data = ConsumedForm(request.POST)
